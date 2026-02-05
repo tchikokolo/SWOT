@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 17 Pro Max - SWOT Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6c757d;
+            --accent: #007aff;
+            --border: #e0e0e0;
+            --card-bg: #ffffff;
+            --strength: #34c759;
+            --weakness: #ff3b30;
+            --opportunity: #5856d6;
+            --threat: #ff9500;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #000000;
+            --bg-secondary: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #98989d;
+            --border: #38383a;
+            --card-bg: #1c1c1e;
+            --shadow: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .container {
+            overflow-y: auto;
+            height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Slide 1: Title */
+        .title-slide {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            text-align: center;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--opportunity) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px var(--shadow);
+            animation: fadeInUp 1s ease 0.4s backwards;
+            margin: 2rem 0;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .scroll-indicator {
+            margin-top: 2rem;
+            animation: bounce 2s infinite;
+            color: var(--text-secondary);
+            font-size: 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Slide 2: SWOT Overview */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* SWOT Grid */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .swot-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 0.6s ease backwards;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .swot-card:nth-child(1) { animation-delay: 0.1s; }
+        .swot-card:nth-child(2) { animation-delay: 0.2s; }
+        .swot-card:nth-child(3) { animation-delay: 0.3s; }
+        .swot-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .swot-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            transition: height 0.3s ease;
+        }
+
+        .swot-card:hover::before {
+            height: 8px;
+        }
+
+        .swot-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .swot-card.strength { color: var(--strength); }
+        .swot-card.weakness { color: var(--weakness); }
+        .swot-card.opportunity { color: var(--opportunity); }
+        .swot-card.threat { color: var(--threat); }
+
+        .swot-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .swot-icon {
+            font-size: 2.5rem;
+        }
+
+        .swot-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .swot-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .swot-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .swot-card li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .swot-card li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: currentColor;
+            font-size: 0.8rem;
+        }
+
+        /* Slide 3: Detailed Analysis */
+        .analysis-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .analysis-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: fadeInScale 0.6s ease backwards;
+        }
+        
+        .analysis-card:nth-child(1) { animation-delay: 0.1s; }
+        .analysis-card:nth-child(2) { animation-delay: 0.2s; }
+        .analysis-card:nth-child(3) { animation-delay: 0.3s; }
+        .analysis-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .analysis-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .analysis-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Slide 4: Conclusion */
+        .conclusion-slide {
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        .conclusion-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .conclusion-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--text-secondary);
+            margin: 2rem 0;
+        }
+
+        .conclusion-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .conclusion-image {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px var(--shadow);
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+        
+        .conclusion-image:hover {
+            transform: scale(1.02);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 122, 255, 0.4);
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+        
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.4);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .scroll-top-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 122, 255, 0.5);
+        }
+        
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+        
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 998;
+            transition: all 0.3s ease;
+        }
+        
+        /* Keyboard Shortcuts Help */
+        .shortcuts-help {
+            position: fixed;
+            bottom: 8rem;
+            right: 2rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            max-width: 250px;
+        }
+        
+        .shortcuts-help.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .shortcuts-help h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+        
+        .shortcuts-help p {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        .shortcuts-help kbd {
+            background: var(--bg-secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .help-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .help-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+        
+        /* Print Mode */
+        @media print {
+            .theme-toggle, .navigation, .slide-indicator, 
+            .scroll-top-btn, .fullscreen-btn, .slide-counter,
+            .shortcuts-help, .scroll-indicator, .progress-bar,
+            .timer-display, .color-selector {
+                display: none !important;
+            }
+            
+            .slide {
+                page-break-after: always;
+                min-height: auto;
+                padding: 2rem;
+            }
+            
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--opportunity));
+            z-index: 9999;
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 122, 255, 0.5);
+        }
+        
+        /* Timer Display */
+        .timer-display {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 1000;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+        
+        .timer-display.active {
+            display: block;
+        }
+        
+        .timer-controls {
+            position: fixed;
+            top: 6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .timer-controls.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .timer-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+        
+        .timer-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        /* Color Theme Selector */
+        .color-selector {
+            position: fixed;
+            top: 6rem;
+            right: 2rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .color-selector.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .color-selector h4 {
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .color-blue { background: linear-gradient(135deg, #007aff, #5856d6); }
+        .color-purple { background: linear-gradient(135deg, #af52de, #5856d6); }
+        .color-green { background: linear-gradient(135deg, #34c759, #30d158); }
+        .color-orange { background: linear-gradient(135deg, #ff9500, #ff3b30); }
+        .color-pink { background: linear-gradient(135deg, #ff2d55, #af52de); }
+        
+        /* Accent color variations */
+        [data-color="blue"] {
+            --accent: #007aff;
+            --opportunity: #5856d6;
+        }
+        
+        [data-color="purple"] {
+            --accent: #af52de;
+            --opportunity: #5856d6;
+        }
+        
+        [data-color="green"] {
+            --accent: #34c759;
+            --opportunity: #30d158;
+        }
+        
+        [data-color="orange"] {
+            --accent: #ff9500;
+            --opportunity: #ff3b30;
+        }
+        
+        [data-color="pink"] {
+            --accent: #ff2d55;
+            --opportunity: #af52de;
+        }
+
+        /* Slide Indicator */
+        .slide-indicator {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            height: 40px;
+            border-radius: 6px;
+        }
+
+        .dot:hover {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .analysis-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+                transform: scale(0.9);
+            }
+            
+            .fullscreen-btn {
+                top: 1rem;
+                left: 1rem;
+                transform: scale(0.9);
+            }
+            
+            .slide-indicator {
+                left: 1rem;
+                transform: translateY(-50%) scale(0.9);
+            }
+            
+            .navigation {
+                right: 1rem;
+                bottom: 1rem;
+                transform: scale(0.9);
+            }
+            
+            .slide-counter {
+                bottom: 1rem;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+            
+            .shortcuts-help {
+                bottom: 6rem;
+                right: 1rem;
+                max-width: 200px;
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .main-title {
+                font-size: clamp(2rem, 8vw, 4rem);
+            }
+            
+            .section-title {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+            
+            .hero-image, .conclusion-image {
+                max-width: 100%;
+                border-radius: 20px;
+            }
+            
+            .swot-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Hide scrollbar but keep it functional */
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .container::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        .container::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        
+        .container::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button class="theme-btn active" onclick="setTheme('light')">☀️</button>
+        <button class="theme-btn" onclick="setTheme('dark')">🌙</button>
+    </div>
+    
+    <!-- Timer Display -->
+    <div class="timer-display" id="timerDisplay">⏱️ 00:00</div>
+    <div class="timer-controls" id="timerControls">
+        <button class="timer-btn" onclick="startTimer()">▶️ Start</button>
+        <button class="timer-btn" onclick="pauseTimer()">⏸️ Pause</button>
+        <button class="timer-btn" onclick="resetTimer()">🔄 Reset</button>
+    </div>
+    
+    <!-- Fullscreen Button -->
+    <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶</button>
+    
+    <!-- Color Theme Selector -->
+    <div class="color-selector" id="colorSelector">
+        <h4>🎨 Accent Color</h4>
+        <div class="color-options">
+            <div class="color-option color-blue active" onclick="setAccentColor('blue')"></div>
+            <div class="color-option color-purple" onclick="setAccentColor('purple')"></div>
+            <div class="color-option color-green" onclick="setAccentColor('green')"></div>
+            <div class="color-option color-orange" onclick="setAccentColor('orange')"></div>
+            <div class="color-option color-pink" onclick="setAccentColor('pink')"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="smoothScroll('up')" title="Scroll Up">↑</button>
+        <button class="nav-btn" onclick="smoothScroll('down')" title="Scroll Down">↓</button>
+        <button class="help-btn" onclick="toggleTimer()" title="Timer (T)">⏱️</button>
+        <button class="help-btn" onclick="toggleColorSelector()" title="Colors (C)">🎨</button>
+        <button class="help-btn" onclick="toggleHelp()" title="Help (H)">?</button>
+    </div>
+    
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">⬆</button>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter" id="slideCounter">Slide 1 / 4</div>
+    
+    <!-- Keyboard Shortcuts Help -->
+    <div class="shortcuts-help" id="shortcutsHelp">
+        <h4>⌨️ Keyboard Shortcuts</h4>
+        <p><kbd>↑</kbd> <kbd>↓</kbd> Scroll up/down</p>
+        <p><kbd>Space</kbd> Next slide</p>
+        <p><kbd>1-4</kbd> Jump to slide</p>
+        <p><kbd>F</kbd> Fullscreen</p>
+        <p><kbd>T</kbd> Timer</p>
+        <p><kbd>C</kbd> Colors</p>
+        <p><kbd>H</kbd> Toggle help</p>
+        <p><kbd>Esc</kbd> Exit fullscreen</p>
+        <p><kbd>Ctrl+P</kbd> Print</p>
+    </div>
+
+    <!-- Slide Indicator -->
+    <div class="slide-indicator">
+        <div class="dot active" onclick="scrollToSlide(0)"></div>
+        <div class="dot" onclick="scrollToSlide(1)"></div>
+        <div class="dot" onclick="scrollToSlide(2)"></div>
+        <div class="dot" onclick="scrollToSlide(3)"></div>
+    </div>
+
+    <div class="container" id="container">
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide">
+            <h1 class="main-title">iPhone 17 Pro Max</h1>
+            <p class="subtitle">Strategic SWOT Analysis</p>
+            <img src="image1.jpg" alt="iPhone 17 Pro Max" class="hero-image">
+            <div class="scroll-indicator">↓</div>
+        </div>
+
+        <!-- Slide 2: SWOT Grid -->
+        <div class="slide">
+            <h2 class="section-title">SWOT Analysis</h2>
+            <p class="section-subtitle">Comprehensive strategic evaluation of Apple's flagship device</p>
+            
+            <div class="swot-grid">
+                <!-- Strengths -->
+                <div class="swot-card strength">
+                    <div class="swot-header">
+                        <span class="swot-icon">💪</span>
+                        <h3 class="swot-title">Strengths</h3>
+                    </div>
+                    <p class="swot-description">Core competitive advantages driving market leadership</p>
+                    <ul>
+                        <li>Seamless ecosystem integration across Apple devices</li>
+                        <li>Premium build quality with titanium frame</li>
+                        <li>Industry-leading A19 Pro chip performance</li>
+                        <li>Advanced camera system with computational photography</li>
+                        <li>Strong brand loyalty and customer retention</li>
+                        <li>Superior privacy and security features</li>
+                    </ul>
+                </div>
+
+                <!-- Weaknesses -->
+                <div class="swot-card weakness">
+                    <div class="swot-header">
+                        <span class="swot-icon">⚠️</span>
+                        <h3 class="swot-title">Weaknesses</h3>
+                    </div>
+                    <p class="swot-description">Internal limitations affecting market reach</p>
+                    <ul>
+                        <li>Premium pricing limits mass market accessibility</li>
+                        <li>Limited customization compared to Android</li>
+                        <li>Dependency on proprietary ecosystem</li>
+                        <li>Non-replaceable battery design</li>
+                        <li>Slower adoption of emerging technologies</li>
+                        <li>High repair costs outside warranty</li>
+                    </ul>
+                </div>
+
+                <!-- Opportunities -->
+                <div class="swot-card opportunity">
+                    <div class="swot-header">
+                        <span class="swot-icon">🚀</span>
+                        <h3 class="swot-title">Opportunities</h3>
+                    </div>
+                    <p class="swot-description">External factors for growth and expansion</p>
+                    <ul>
+                        <li>AI and machine learning integration expansion</li>
+                        <li>Growing demand in emerging markets</li>
+                        <li>Augmented reality applications development</li>
+                        <li>Health monitoring and wellness features</li>
+                        <li>Sustainable manufacturing initiatives</li>
+                        <li>5G and future connectivity standards</li>
+                    </ul>
+                </div>
+
+                <!-- Threats -->
+                <div class="swot-card threat">
+                    <div class="swot-header">
+                        <span class="swot-icon">⚡</span>
+                        <h3 class="swot-title">Threats</h3>
+                    </div>
+                    <p class="swot-description">External challenges requiring strategic response</p>
+                    <ul>
+                        <li>Intense competition from Samsung and Google</li>
+                        <li>Market saturation in developed countries</li>
+                        <li>Regulatory pressures and antitrust concerns</li>
+                        <li>Global supply chain vulnerabilities</li>
+                        <li>Rapid technological changes and innovation</li>
+                        <li>Economic uncertainty affecting consumer spending</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Key Insights -->
+        <div class="slide">
+            <h2 class="section-title">Strategic Insights</h2>
+            <p class="section-subtitle">Critical factors shaping market position</p>
+            
+            <div class="analysis-content">
+                <div class="analysis-card">
+                    <h3>🎯 Market Position</h3>
+                    <p>Apple maintains premium positioning through ecosystem integration and brand prestige, commanding higher margins while facing increasing competition in innovation.</p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>💡 Innovation Edge</h3>
+                    <p>The A19 Pro chip and advanced AI capabilities provide competitive advantages, though rapid market evolution demands continuous innovation investment.</p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>🌍 Global Expansion</h3>
+                    <p>Emerging markets represent significant growth potential, requiring strategic pricing and localization to overcome premium perception barriers.</p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>🔒 Ecosystem Lock-in</h3>
+                    <p>Seamless device integration creates strong customer retention but faces regulatory scrutiny regarding competitive practices and interoperability.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Conclusion -->
+        <div class="slide conclusion-slide">
+            <div class="conclusion-content">
+                <h2 class="section-title">Conclusion</h2>
+                
+                <p class="conclusion-text">
+                    The iPhone 17 Pro Max represents <strong>Apple's pinnacle achievement</strong> in mobile technology, leveraging ecosystem strength and premium engineering.
+                </p>
+                
+                <p class="conclusion-text">
+                    While <strong>pricing challenges</strong> and <strong>market saturation</strong> pose significant obstacles, opportunities in <strong>AI integration</strong> and <strong>emerging markets</strong> provide clear growth pathways.
+                </p>
+                
+                <p class="conclusion-text">
+                    Strategic focus on <strong>innovation</strong>, <strong>sustainability</strong>, and <strong>global expansion</strong> will be critical for maintaining competitive advantage in an evolving landscape.
+                </p>
+
+                <img src="image4.jpg" alt="iPhone 17 Pro Max" class="conclusion-image">
+                
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        © 2025 SWOT Analysis Project | iPhone 17 Pro Max
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const container = document.getElementById('container');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function scrollToSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            
+            currentSlide = index;
+            
+            // Scroll to the top of the slide
+            const slide = slides[index];
+            const slideTop = slide.offsetTop - 80; // Small offset for better visibility
+            
+            container.scrollTo({
+                top: slideTop,
+                behavior: 'smooth'
+            });
+            
+            // Update dots
+            updateDots();
+        }
+        
+        function updateDots() {
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            // Update slide counter
+            document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+        }
+        
+        // Smooth scroll with arrow buttons (scroll by percentage of viewport)
+        function smoothScroll(direction) {
+            const scrollAmount = window.innerHeight * 0.8; // 80% of viewport height
+            const currentScroll = container.scrollTop;
+            
+            container.scrollTo({
+                top: currentScroll + (direction === 'down' ? scrollAmount : -scrollAmount),
+                behavior: 'smooth'
+            });
+        }
+
+        // Detect scroll position and update active slide
+        let scrollTimeout;
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const progressBar = document.getElementById('progressBar');
+        
+        container.addEventListener('scroll', () => {
+            // Update progress bar
+            const scrollHeight = container.scrollHeight - container.clientHeight;
+            const scrolled = (container.scrollTop / scrollHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+            
+            // Show/hide scroll to top button
+            if (container.scrollTop > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const scrollPosition = container.scrollTop;
+                const windowHeight = window.innerHeight;
+                
+                slides.forEach((slide, index) => {
+                    const slideTop = slide.offsetTop;
+                    const slideBottom = slideTop + slide.offsetHeight;
+                    const viewportMiddle = scrollPosition + windowHeight / 2;
+                    
+                    if (viewportMiddle >= slideTop && viewportMiddle < slideBottom) {
+                        currentSlide = index;
+                        updateDots();
+                    }
+                });
+            }, 100);
+        });
+        
+        // Scroll to top function
+        function scrollToTop() {
+            container.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                smoothScroll('down');
+            }
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                smoothScroll('up');
+            }
+            // Space bar - next slide
+            if (e.key === ' ') {
+                e.preventDefault();
+                scrollToSlide(currentSlide + 1);
+            }
+            // F key - fullscreen
+            if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+            // H key - help
+            if (e.key === 'h' || e.key === 'H') {
+                e.preventDefault();
+                toggleHelp();
+            }
+            // T key - timer
+            if (e.key === 't' || e.key === 'T') {
+                e.preventDefault();
+                toggleTimer();
+            }
+            // C key - colors
+            if (e.key === 'c' || e.key === 'C') {
+                e.preventDefault();
+                toggleColorSelector();
+            }
+            // Escape - exit fullscreen
+            if (e.key === 'Escape') {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                }
+            }
+            // Number keys 1-4 - jump to slide
+            if (e.key >= '1' && e.key <= '4') {
+                e.preventDefault();
+                scrollToSlide(parseInt(e.key) - 1);
+            }
+        });
+        
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+        
+        // Help toggle
+        function toggleHelp() {
+            const helpPanel = document.getElementById('shortcutsHelp');
+            helpPanel.classList.toggle('visible');
+            
+            // Auto-hide after 5 seconds
+            if (helpPanel.classList.contains('visible')) {
+                setTimeout(() => {
+                    helpPanel.classList.remove('visible');
+                }, 5000);
+            }
+        }
+        
+        // Timer functionality
+        let timerInterval;
+        let timerSeconds = 0;
+        let timerRunning = false;
+        
+        function toggleTimer() {
+            const timerDisplay = document.getElementById('timerDisplay');
+            const timerControls = document.getElementById('timerControls');
+            
+            timerDisplay.classList.toggle('active');
+            timerControls.classList.toggle('visible');
+        }
+        
+        function startTimer() {
+            if (!timerRunning) {
+                timerRunning = true;
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+        
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+        }
+        
+        function resetTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            updateTimerDisplay();
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            const display = `⏱️ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        // Color theme selector
+        function toggleColorSelector() {
+            const colorSelector = document.getElementById('colorSelector');
+            colorSelector.classList.toggle('visible');
+        }
+        
+        function setAccentColor(color) {
+            document.documentElement.setAttribute('data-color', color);
+            localStorage.setItem('accentColor', color);
+            
+            // Update active color indicator
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            document.querySelector(`.color-${color}`).classList.add('active');
+        }
+        
+        // Load saved accent color
+        const savedColor = localStorage.getItem('accentColor') || 'blue';
+        setAccentColor(savedColor);
+
+        // Theme toggle
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            localStorage.setItem('theme', theme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            if ((savedTheme === 'light' && btn.textContent.includes('☀️')) ||
+                (savedTheme === 'dark' && btn.textContent.includes('🌙'))) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
